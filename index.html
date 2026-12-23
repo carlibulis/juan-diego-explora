@@ -1,421 +1,147 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JUAN DIEGO EXPLORA</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Explora | Ciencia, conocimiento y estrategia</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-html {
-  background: #080d20;
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  background: #080d20;
-  color: white;
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
-  min-height: 100vh;
-}
-
-.universo {
-  width: 100%;
-  max-width: 1000px;
-  margin: auto;
-  padding: 24px 18px;
-}
-
-header {
-  text-align: center;
-  padding: 35px 10px;
-}
-
-.subtitulo {
-  color: #72d9ff;
-  letter-spacing: 3px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-h1 {
-  color: white;
-  font-size: 32px;
-  margin: 12px 0;
-}
-
-header p {
-  color: #c4d4f4;
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  margin: 20px 0 35px;
-}
-
-button {
-  background: #263b70;
-  color: white;
-  border: 1px solid #6daaff;
-  border-radius: 14px;
-  padding: 14px 20px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #34558e;
-}
-
-h2 {
-  color: #83dfff;
-  margin-bottom: 22px;
-  font-size: 25px;
-}
-
-.destacado,
-.tarjetas article,
-footer {
-  background: #17264a;
-  border: 1px solid #38558b;
-  border-radius: 18px;
-  padding: 22px;
-  margin-bottom: 18px;
-}
-
-.destacado h3,
-.tarjetas h3 {
-  color: white;
-  margin-top: 0;
-}
-
-.destacado p,
-.tarjetas p {
-  color: #d5e2ff;
-}
-
-a {
-  display: inline-block;
-  color: #82ddff;
-  background: #233b69;
-  text-decoration: none;
-  padding: 11px 14px;
-  margin: 7px 7px 0 0;
-  border-radius: 10px;
-  border: 1px solid #527bb8;
-  font-size: 14px;
-}
-
-a:hover {
-  background: #34558e;
-}
-
-.tarjetas {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-  margin-top: 18px;
-}
-
-.tarjetas article {
-  margin-bottom: 0;
-}
-
-footer {
-  margin-top: 35px;
-  text-align: center;
-}
-
-footer h3 {
-  color: #83dfff;
-}
-
-footer p {
-  color: white;
-  font-size: 17px;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-@media (max-width: 500px) {
-  .universo {
-    padding: 16px 12px;
-  }
-
-  h1 {
-    font-size: 26px;
-  }
-
-  nav button {
-    width: 100%;
-  }
-
-  .tarjetas {
-    grid-template-columns: 1fr;
-  }
-}
+:root{--bg:#0b1220;--panel:#121e30;--text:#edf4ff;--muted:#a9b8cc;--accent:#8b5cf6;--line:#2b3b52}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,Arial,sans-serif}
+header{padding:34px 18px;text-align:center;background:linear-gradient(130deg,#111b31,#28204c);border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:clamp(2rem,6vw,3.4rem)}header p{color:#cbd5e1;margin:8px auto;max-width:720px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:16px;background:#0e1828;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+button,.navbtn{border:1px solid #42536c;background:#1b2a40;color:white;padding:10px 15px;border-radius:999px;cursor:pointer;font-weight:700}
+button:hover,.navbtn:hover{filter:brightness(1.2)}button:focus-visible{outline:3px solid #fbbf24}
+main{max-width:1100px;margin:auto;padding:24px 16px}.module{display:none;animation:appear .25s ease}.module.active{display:block}
+@keyframes appear{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{border-radius:22px;padding:30px 24px;margin-bottom:22px;background:linear-gradient(120deg,#202b45,#31245a);background-size:cover;background-position:center;min-height:190px;display:flex;flex-direction:column;justify-content:end}
+.hero h2{font-size:clamp(1.8rem,5vw,2.8rem);margin:0}.hero p{max-width:760px;margin:5px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;margin:14px 0}
+.card h3{margin-top:0}.muted{color:var(--muted)}.tag{display:inline-block;padding:3px 9px;border-radius:30px;background:#263852;color:#dceaff;font-size:.8rem}
+img.photo{width:100%;max-height:290px;object-fit:cover;border-radius:13px;margin:8px 0}
+a{color:#93c5fd}table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{padding:9px;border:1px solid var(--line);text-align:left}input,select{background:#0b1626;color:white;border:1px solid #53657e;padding:10px;border-radius:9px;max-width:100%}
+.quiz button{margin:5px}.feedback{font-weight:700;min-height:1.5em}.periodic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.element{padding:8px 3px;border-radius:9px;background:#263d57;text-align:center;border:1px solid #55708f;cursor:pointer}.element b{display:block;font-size:1.25rem}.element small{display:block;font-size:.68rem}.element:hover{background:#3b5270}
+svg{max-width:100%;height:auto}.chessboard{font-family:serif;font-size:2rem;display:grid;grid-template-columns:repeat(8,1fr);max-width:360px;border:4px solid #64748b}.sq{aspect-ratio:1;display:grid;place-items:center;color:#111}.sq:nth-child(16n+1),.sq:nth-child(16n+3),.sq:nth-child(16n+5),.sq:nth-child(16n+7),.sq:nth-child(16n+10),.sq:nth-child(16n+12),.sq:nth-child(16n+14),.sq:nth-child(16n+16){background:#e8d8b8}.sq:nth-child(16n+2),.sq:nth-child(16n+4),.sq:nth-child(16n+6),.sq:nth-child(16n+8),.sq:nth-child(16n+9),.sq:nth-child(16n+11),.sq:nth-child(16n+13),.sq:nth-child(16n+15){background:#78916b}
+footer{text-align:center;color:var(--muted);padding:28px;border-top:1px solid var(--line)}
+body.space{--accent:#8b5cf6;background:#080d20}body.nature{--accent:#22c55e;background:#0b1b17}body.chem{--accent:#06b6d4;background:#091b27}body.physics{--accent:#f59e0b;background:#1c1720}body.math{--accent:#ec4899;background:#1b1424}body.chess{--accent:#d6a85f;background:#1b1916}
+body.nature header{background:linear-gradient(120deg,#123d2a,#315b35)}body.chem header{background:linear-gradient(120deg,#063b50,#154a62)}body.physics header{background:linear-gradient(120deg,#442b18,#503b63)}body.math header{background:linear-gradient(120deg,#402044,#242e60)}body.chess header{background:linear-gradient(120deg,#40301d,#202b25)}
+@media(max-width:600px){nav{position:static}.periodic{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:22px}}
 </style>
 </head>
-
-<body>
-
-<div class="universo">
-
-<header>
-  <p class="subtitulo">CIENCIA · CURIOSIDAD · DESCUBRIMIENTO</p>
-  <h1>🚀 JUAN DIEGO EXPLORA</h1>
-  <p>Un viaje por el universo y los grandes misterios de la ciencia.</p>
-</header>
-
-<nav>
-  <button type="button" onclick="mostrar('universo')">
-    🌌 MODO UNIVERSO
-  </button>
-
-  <button type="button" onclick="mostrar('ciencia')">
-    🔬 MODO CIENCIA
-  </button>
+<body class="space">
+<header><h1>✦ EXPLORA ✦</h1><p>Un universo de preguntas, descubrimientos, experimentos y desafíos. ¡Aprender también puede ser una aventura!</p></header>
+<nav aria-label="Módulos">
+<button onclick="showModule('astronomia')">🌌 Módulo Astronomía</button>
+<button onclick="showModule('naturales')">🌿 Módulo Ciencias Naturales</button>
+<button onclick="showModule('quimica')">⚗️ Módulo Química</button>
+<button onclick="showModule('fisica')">🛰️ Módulo Física</button>
+<button onclick="showModule('matematicas')">🔢 Módulo Matemáticas</button>
+<button onclick="showModule('ajedrez')">♟️ Ajedrez</button>
 </nav>
-
 <main>
-
-<section id="universo">
-  <h2>🌌 Explora el universo</h2>
-
-  <article class="destacado">
-    <h3>⭐ Próxima Centauri</h3>
-    <p>La estrella más cercana al Sol. ¿Qué sabemos de ella y de su planeta Próxima b?</p>
-
-    <a href="https://science.nasa.gov/exoplanet-catalog/proxima-centauri-b/" target="_blank" rel="noopener">
-      Descubrir Próxima b ↗
-    </a>
-
-    <a href="https://www.eso.org/public/news/eso1629/" target="_blank" rel="noopener">
-      Investigación del ESO ↗
-    </a>
-  </article>
-
-  <div class="tarjetas">
-
-    <article>
-      <h3>🪐 Exoplanetas</h3>
-      <p>Mundos que orbitan otras estrellas.</p>
-      <a href="https://science.nasa.gov/exoplanets/" target="_blank" rel="noopener">Explorar ↗</a>
-    </article>
-
-    <article>
-      <h3>🔭 NASA Eyes</h3>
-      <p>Explora el sistema solar y el espacio.</p>
-      <a href="https://eyes.nasa.gov/" target="_blank" rel="noopener">Viajar por el espacio ↗</a>
-    </article>
-
-    <article>
-      <h3>🚀 Misiones espaciales</h3>
-      <p>Descubre las misiones de exploración.</p>
-      <a href="https://science.nasa.gov/missions/" target="_blank" rel="noopener">Conocer misiones ↗</a>
-    </article>
-
-    <article>
-      <h3>🌠 NASA Space Place</h3>
-      <p>Aprende astronomía y ciencia.</p>
-      <a href="https://spaceplace.nasa.gov/" target="_blank" rel="noopener">Aprender ↗</a>
-    </article>
-
-    <article>
-      <h3>🌍 ESO Chile</h3>
-      <p>Conoce los grandes observatorios.</p>
-      <a href="https://www.eso.org/public/chile/" target="_blank" rel="noopener">Explorar ↗</a>
-    </article>
-
-  </div>
-</section>
-
-<section id="ciencia" hidden>
-  <h2>🔬 Laboratorio de curiosidades</h2>
-
-  <div class="tarjetas">
-
-    <article>
-      <h3>🦁 Animales</h3>
-      <p>Descubre especies de todo el planeta.</p>
-      <a href="https://www.nationalgeographic.com/animals" target="_blank" rel="noopener">Descubrir ↗</a>
-    </article>
-
-    <article>
-      <h3>🦋 Naturaleza</h3>
-      <p>Investiga la biodiversidad.</p>
-      <a href="https://www.inaturalist.org/" target="_blank" rel="noopener">Investigar ↗</a>
-    </article>
-
-    <article>
-      <h3>➗ Matemáticas</h3>
-      <p>Resuelve desafíos y aprende.</p>
-      <a href="https://es.khanacademy.org/math" target="_blank" rel="noopener">Aprender ↗</a>
-    </article>
-
-    <article>
-      <h3>⚗️ Experimentos</h3>
-      <p>Investiga y experimenta.</p>
-      <a href="https://www.sciencebuddies.org/" target="_blank" rel="noopener">Experimentar ↗</a>
-    </article>
-
-    <article>
-      <h3>📚 Conocimiento</h3>
-      <p>Explora temas de ciencia y cultura.</p>
-      <a href="https://kids.britannica.com/" target="_blank" rel="noopener">Investigar ↗</a>
-    </article>
-
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <h3>💡 Pregunta de investigación</h3>
-  <p>¿Podría existir vida en algún planeta alrededor de Próxima Centauri?</p>
-</footer>
-
+<section id="astronomia" class="module active">
+<div class="hero"><span class="tag">Exploración del cosmos</span><h2>🌌 Módulo Astronomía</h2><p>Viaja por el Sistema Solar, las estrellas, las galaxias y los grandes misterios del universo.</p></div>
+<div class="grid">
+<article class="card"><h3>⭐ Próxima Centauri</h3><img class="photo" src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1100&q=85" alt="Nebulosa y estrellas"><p>Próxima Centauri es una pequeña estrella enana roja situada a poco más de cuatro años luz del Sol. Es la estrella conocida más cercana a nuestro sistema solar y forma parte del sistema triple Alfa Centauri.</p><ul><li>Tipo: enana roja (clase espectral M).</li><li>Se encuentra en la constelación del Centauro.</li><li>Es mucho más pequeña y menos luminosa que el Sol.</li><li>Tiene planetas conocidos; Próxima b es un candidato de gran interés científico.</li></ul><p>La zona habitable es la región donde, bajo ciertas condiciones atmosféricas, podría existir agua líquida en la superficie. Estar allí no significa que un planeta tenga vida.</p></article>
+<article class="card"><h3>🪐 El Sistema Solar</h3><img class="photo" src="https://images.unsplash.com/photo-161473探?auto=format&fit=crop&w=1000&q=80" alt="Representación del espacio" onerror="this.style.display='none'"><p>El Sol concentra casi toda la masa del Sistema Solar. Ocho planetas orbitan a su alrededor: Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno.</p><p>Los cuatro interiores son rocosos; los exteriores son gigantes gaseosos o helados.</p></article>
+<article class="card"><h3>🌠 Galaxias y estrellas</h3><p>Una galaxia contiene estrellas, gas, polvo y materia oscura unidos por gravedad. Nuestra galaxia es la Vía Láctea. Las estrellas nacen en nubes de gas y polvo y producen energía mediante fusión nuclear.</p></article>
 </div>
-
-<script>
-function mostrar(modo) {
-  const universo = document.getElementById("universo");
-  const ciencia = document.getElementById("ciencia");
-
-  universo.hidden = modo !== "universo";
-  ciencia.hidden = modo !== "ciencia";
-}
-</script>
-
-<style>
-#quimica {
-  background:#080d20;
-  color:#eef4ff;
-  padding:20px;
-  font-family:Arial,sans-serif;
-}
-#quimica h2 {color:#72c9ff;text-align:center}
-#botonQuimica {
-  position:fixed;
-  bottom:18px;
-  right:15px;
-  z-index:9999;
-  background:#1765a5;
-  color:white;
-  border:0;
-  border-radius:25px;
-  padding:14px 19px;
-  font-weight:bold;
-  box-shadow:0 3px 12px #0008;
-}
-#tablaElementos {
-  display:grid;
-  grid-template-columns:repeat(9,minmax(0,1fr));
-  gap:4px;
-}
-.elemento {
-  background:#17264a;
-  border:1px solid #426a9c;
-  border-radius:6px;
-  padding:5px 2px;
-  color:white;
-  min-width:0;
-  text-align:center;
-  cursor:pointer;
-}
-.elemento b {display:block;font-size:17px;color:#7bd5ff}
-.elemento small {font-size:9px}
-#fichaElemento {
-  background:#14294b;
-  border:1px solid #579bd0;
-  border-radius:12px;
-  padding:18px;
-  margin-top:20px;
-  line-height:1.6;
-  min-height:90px;
-}
-#quimica button.volver {
-  background:#28558a;
-  color:white;
-  padding:10px 16px;
-  border:0;
-  border-radius:8px;
-  margin:10px 4px 15px 0;
-}
-@media(max-width:500px) {
-  #tablaElementos {grid-template-columns:repeat(6,minmax(0,1fr))}
-}
-</style>
-
-<button id="botonQuimica" onclick="mostrar('quimica')">
-  ⚛ QUÍMICA
-</button>
-
-<section id="quimica" hidden>
-  <h2>⚛ EXPLORADORES DE LOS ÁTOMOS</h2>
-  <p>¡Bienvenido al laboratorio de Juan Diego! Toca cualquier elemento para descubrir sus secretos.</p>
-
-  <button class="volver" onclick="mostrar('universo')">🌌 Universo</button>
-  <button class="volver" onclick="mostrar('ciencia')">🔬 Ciencia</button>
-
-  <div id="tablaElementos">
-    Cargando los 118 elementos...
-  </div>
-
-  <div id="fichaElemento">
-    <h3>🔍 Elige un elemento</h3>
-    Aquí descubrirás sus propiedades, su historia y sus usos.
-  </div>
+<div class="card"><h3>Diagrama: escala de distancias</h3><svg viewBox="0 0 700 145" role="img" aria-label="Escala ilustrativa de distancias"><line x1="45" y1="70" x2="650" y2="70" stroke="#93c5fd" stroke-width="4"/><circle cx="55" cy="70" r="10" fill="#facc15"/><circle cx="640" cy="70" r="10" fill="#f87171"/><text x="45" y="35" fill="currentColor">Sol</text><text x="555" y="35" fill="currentColor">Próxima Centauri</text><text x="250" y="110" fill="currentColor">≈ 4,24 años luz</text></svg><p class="muted">Esquema conceptual, no está a escala.</p></div>
+<div class="card"><h3>Dato curioso</h3><p>La luz del Sol tarda unos 8 minutos y 20 segundos en llegar a la Tierra. La luz de Próxima Centauri tarda más de cuatro años.</p></div>
 </section>
 
+<section id="naturales" class="module">
+<div class="hero"><span class="tag">Vida y planeta Tierra</span><h2>🌿 Módulo Ciencias Naturales</h2><p>Animales, océanos, ecosistemas, geografía y ciencias de la Tierra.</p></div>
+<div class="grid">
+<article class="card"><h3>🦁 Animales terrestres</h3><img class="photo" src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=900&q=80" alt="León en la naturaleza"><p>Los mamíferos, reptiles, anfibios, aves e insectos ocupan hábitats terrestres muy variados. Cada especie presenta adaptaciones para conseguir alimento, protegerse y reproducirse.</p></article>
+<article class="card"><h3>🐬 Vida en los océanos</h3><img class="photo" src="https://images.unsplash.com/photo-153 by?auto=format&fit=crop&w=900&q=80" alt="Océano"><p>En los océanos viven plancton, corales, peces, moluscos, tortugas, tiburones, ballenas y muchos otros organismos. El océano regula el clima y participa en el ciclo del carbono.</p></article>
+<article class="card"><h3>🦅 Animales del aire</h3><img class="photo" src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&fit=crop&w=900&q=80" alt="Ave en vuelo"><p>Las aves y muchos insectos vuelan gracias a alas y cuerpos adaptados. Los murciélagos son mamíferos capaces de vuelo activo.</p></article>
+<article class="card"><h3>🌋 Ciencias de la Tierra</h3><p>La Tierra está formada por corteza, manto y núcleo. Las placas tectónicas se mueven lentamente y originan montañas, terremotos y volcanes. La atmósfera, el agua y los seres vivos interactúan continuamente.</p></article>
+<article class="card"><h3>🗺️ Geografía universal</h3><p>Estudia continentes, océanos, montañas, ríos, climas, paisajes y la relación entre las sociedades humanas y el ambiente.</p></article>
+<article class="card"><h3>🌳 Naturaleza y ecosistemas</h3><p>Un ecosistema incluye seres vivos y elementos no vivos que interactúan. Productores, consumidores y descomponedores forman redes alimentarias.</p></article>
+</div>
+</section>
+
+<section id="quimica" class="module">
+<div class="hero"><span class="tag">Átomos, materiales y transformaciones</span><h2>⚗️ Módulo Química</h2><p>Explora la materia, los elementos, los enlaces y las reacciones químicas.</p></div>
+<div class="card"><h3>¿Qué estudia la química?</h3><p>La química estudia la composición, estructura, propiedades y transformaciones de la materia. Todo lo que tiene masa y ocupa espacio está hecho de materia.</p><p><b>Átomo:</b> núcleo con protones y neutrones, rodeado por electrones. El número de protones determina qué elemento es.</p></div>
+<div class="card"><h3>Tabla periódica: selecciona un elemento</h3><p class="muted">Toca una casilla para consultar su información básica. Esta es una selección introductoria de elementos.</p><div class="periodic" id="periodic"></div><div id="elementInfo" class="card" aria-live="polite">Elige un elemento para ver sus datos.</div></div>
+<div class="grid">
+<article class="card"><h3>🧪 Tipos de enlace</h3><p><b>Iónico:</b> hay transferencia de electrones y atracción entre iones, como en el cloruro de sodio (NaCl).</p><p><b>Covalente:</b> los átomos comparten electrones, como en el agua (H₂O).</p><p><b>Metálico:</b> los electrones pueden desplazarse entre muchos átomos metálicos.</p></article>
+<article class="card"><h3>🔥 Reacciones químicas</h3><p>En una reacción, los átomos se reorganizan: no desaparecen. Por eso las ecuaciones deben estar balanceadas.</p><p><b>Ejemplo:</b> 2 H₂ + O₂ → 2 H₂O</p><p>Dos moléculas de hidrógeno reaccionan con una de oxígeno y forman dos moléculas de agua.</p></article>
+<article class="card"><h3>⚖️ Conservación de la masa</h3><p>En un sistema cerrado, la masa total de los reactivos es igual a la masa total de los productos. La materia se reorganiza.</p></article>
+</div>
+<div class="card"><h3>Mini desafío químico</h3><p>¿Cuántos átomos de oxígeno hay en 3 moléculas de CO₂?</p><div class="quiz"><button onclick="answer(this,false,'No todavía. Cada CO₂ tiene dos oxígenos.')">3</button><button onclick="answer(this,true,'¡Correcto! 3 × 2 = 6 átomos de oxígeno.')">6</button><button onclick="answer(this,false,'Revisa el subíndice 2 del oxígeno.')">2</button><div class="feedback"></div></div></div>
+</section>
+
+<section id="fisica" class="module">
+<div class="hero"><span class="tag">Las reglas del universo</span><h2>🛰️ Módulo Física</h2><p>Movimiento, fuerzas, energía, luz, sonido, electricidad y experimentos.</p></div>
+<div class="grid">
+<article class="card"><h3>🏃 Movimiento y velocidad</h3><p>La velocidad media indica cuánto desplazamiento ocurre por unidad de tiempo.</p><p><b>Fórmula:</b> velocidad = distancia ÷ tiempo.</p><p>Si recorres 100 metros en 20 segundos: v = 100 ÷ 20 = 5 m/s.</p></article>
+<article class="card"><h3>🧲 Fuerzas</h3><p>Una fuerza puede cambiar el movimiento o deformar un objeto. La segunda ley de Newton se expresa como F = m × a.</p><p>Una fuerza neta de 10 N sobre una masa de 2 kg produce una aceleración de 5 m/s².</p></article>
+<article class="card"><h3>⚡ Energía</h3><p>La energía puede transformarse: potencial, cinética, térmica, química, eléctrica y luminosa. No se crea ni se destruye, se transforma.</p></article>
+<article class="card"><h3>🌈 Luz y sonido</h3><p>La luz es una onda electromagnética; el sonido es una onda mecánica que necesita un medio material para propagarse.</p></article>
+</div>
+<div class="card"><h3>Problema práctico</h3><p>Una bicicleta recorre 600 metros en 2 minutos. ¿Cuál es su velocidad media en metros por segundo?</p><input id="physicsAnswer" type="number" placeholder="Tu respuesta (m/s)"><button onclick="checkNumber('physicsAnswer',5,'physicsFeedback','¡Excelente! 2 minutos son 120 segundos y 600 ÷ 120 = 5 m/s.')">Comprobar</button><p id="physicsFeedback" class="feedback"></p></div>
+</section>
+
+<section id="matematicas" class="module">
+<div class="hero"><span class="tag">Números, patrones y pensamiento lógico</span><h2>🔢 Módulo Matemáticas</h2><p>Teoría, ejercicios paso a paso, problemas y retos para entrenar la mente.</p></div>
+<div class="grid">
+<article class="card"><h3>➗ Aritmética</h3><p>Las operaciones fundamentales son suma, resta, multiplicación y división. Respeta la jerarquía de operaciones: paréntesis, potencias, multiplicaciones/divisiones y sumas/restas.</p><p>Ejemplo: 3 + 4 × 2 = 11, porque primero se multiplica.</p></article>
+<article class="card"><h3>📐 Geometría</h3><p>El área de un rectángulo es base × altura. El área de un triángulo es (base × altura) ÷ 2. La suma de los ángulos interiores de un triángulo es 180°.</p></article>
+<article class="card"><h3>📊 Álgebra</h3><p>Una ecuación expresa una igualdad. Para resolver x + 7 = 15, restamos 7 en ambos lados: x = 8.</p></article>
+</div>
+<div class="card"><h3>🧠 Reto de lógica</h3><p>Continúa la secuencia: 2, 4, 8, 16, __</p><div class="quiz"><button onclick="answer(this,false,'Observa qué operación se repite entre cada número.')">24</button><button onclick="answer(this,true,'¡Correcto! Cada número se duplica: el siguiente es 32.')">32</button><button onclick="answer(this,false,'La secuencia se duplica en cada paso.')">30</button><div class="feedback"></div></div></div>
+<div class="card"><h3>✏️ Ejercicio de ecuaciones</h3><p>Resuelve: 3x + 2 = 17. ¿Cuánto vale x?</p><input id="mathAnswer" type="number" placeholder="Valor de x"><button onclick="checkNumber('mathAnswer',5,'mathFeedback','¡Muy bien! 3 × 5 + 2 = 17.')">Comprobar</button><p id="mathFeedback" class="feedback"></p></div>
+</section>
+
+<section id="ajedrez" class="module">
+<div class="hero"><span class="tag">Pensamiento estratégico</span><h2>♟️ Módulo Ajedrez</h2><p>Ya sabes jugar: ahora entrena tu visión, tus planes y tu capacidad de encontrar grandes jugadas.</p></div>
+<div class="card"><h3>Juega en Lichess</h3><p>Entra a Lichess para jugar partidas, resolver ejercicios tácticos y analizar tus propias partidas.</p><p><a href="https://lichess.org/" target="_blank" rel="noopener">Abrir Lichess.org ↗</a> · <a href="https://lichess.org/training" target="_blank" rel="noopener">Entrenamiento táctico ↗</a> · <a href="https://lichess.org/analysis" target="_blank" rel="noopener">Analizar una partida ↗</a></p></div>
+<div class="grid">
+<article class="card"><h3>🎯 Estrategias para mejorar</h3><ul><li>Controla el centro con peones y piezas.</li><li>Desarrolla caballos y alfiles antes de mover muchas veces la misma pieza.</li><li>Enroca para proteger al rey.</li><li>Antes de cada jugada, pregunta: ¿qué amenaza mi rival?</li><li>Busca piezas indefensas, jaques, capturas y amenazas.</li><li>En finales, activa el rey y crea peones pasados.</li></ul></article>
+<article class="card"><h3>♜ Tácticas fundamentales</h3><p><b>Clavada:</b> una pieza no puede moverse sin exponer otra pieza más valiosa o al rey.</p><p><b> doble ataque:</b> una jugada crea dos amenazas simultáneas.</p><p><b>Desviación:</b> alejar una pieza defensora de una casilla o pieza importante.</p><p><b>Jugada intermedia:</b> insertar una amenaza más urgente antes de responder a la jugada esperada.</p></article>
+<article class="card"><h3>🏆 Cómo pensar como un jugador estrella</h3><ol><li>Analiza tus partidas, especialmente las derrotas.</li><li>Resuelve táctica todos los días, sin mover piezas al azar.</li><li>Estudia finales básicos.</li><li>Aprende planes de aperturas, no solo memorices movimientos.</li><li>Compara tus decisiones con el análisis y entiende por qué una jugada funciona.</li><li>Juega con concentración y revisa después.</li></ol></article>
+</div>
+<div class="card"><h3>Una partida magistral para estudiar</h3><p>Elige una partida clásica y sigue las ideas: desarrollo, control del centro, seguridad del rey, coordinación y transición al final.</p><p><a href="https://lichess.org/study" target="_blank" rel="noopener">Explorar estudios de Lichess ↗</a> · <a href="https://www.chessgames.com/" target="_blank" rel="noopener">Consultar partidas clásicas ↗</a></p></div>
+<div class="card"><h3>Tablero de práctica</h3><p class="muted">Tablero ilustrativo para reconocer las casillas. Para jugar una partida interactiva, utiliza Lichess.</p><div class="chessboard" aria-label="Tablero de ajedrez ilustrativo" id="board"></div></div>
+</section>
+</main>
+<footer>Explora · Aprende con curiosidad, practica con paciencia y nunca dejes de hacer preguntas.</footer>
 <script>
-function mostrar(modo) {
-  document.getElementById("universo").hidden = modo !== "universo";
-  document.getElementById("ciencia").hidden = modo !== "ciencia";
-  document.getElementById("quimica").hidden = modo !== "quimica";
-}
-
-fetch("https://raw.githubusercontent.com/Bowserinator/Periodic-Table-JSON/master/PeriodicTableJSON.json")
-.then(respuesta => respuesta.json())
-.then(datos => {
-  const tabla = document.getElementById("tablaElementos");
-  tabla.innerHTML = "";
-
-  datos.elements.forEach(e => {
-    const boton = document.createElement("button");
-    boton.className = "elemento";
-    boton.innerHTML = `<small>${e.number}</small><b>${e.symbol}</b><small>${e.name}</small>`;
-    boton.onclick = () => {
-      document.getElementById("fichaElemento").innerHTML = `
-        <h2>${e.name} (${e.symbol})</h2>
-        <p><b>Número atómico:</b> ${e.number}</p>
-        <p><b>Masa atómica:</b> ${e.atomic_mass}</p>
-        <p><b>Familia:</b> ${e.category}</p>
-        <p><b>Estado físico:</b> ${e.phase}</p>
-        <p><b>Configuración electrónica:</b> ${e.electron_configuration}</p>
-        <p><b>Descubrimiento:</b> ${e.discovered_by || "No especificado"}</p>
-        <p><b>¿Sabías que...?</b> ${e.summary || "Un elemento fascinante de la tabla periódica."}</p>
-      `;
-    };
-    tabla.appendChild(boton);
-  });
-})
-.catch(() => {
-  document.getElementById("tablaElementos").innerHTML =
-    "No se pudo cargar la tabla. Revisa tu conexión a internet e inténtalo nuevamente.";
-});
+const themes={astronomia:'space',naturales:'nature',quimica:'chem',fisica:'physics',matematicas:'math',ajedrez:'chess'};
+function showModule(id){document.querySelectorAll('.module').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.body.className=themes[id];window.scrollTo({top:0,behavior:'smooth'});}
+function answer(btn,ok,msg){const box=btn.parentElement.querySelector('.feedback');box.textContent=msg;box.style.color=ok?'#86efac':'#fca5a5';}
+function checkNumber(id,expected,out,msg){const v=document.getElementById(id).value;const el=document.getElementById(out);if(v.trim()===''){el.textContent='Escribe tu respuesta primero.';return;}const ok=Math.abs(Number(v)-expected)<0.0001;el.textContent=ok?msg:'Todavía no. Revisa los datos y vuelve a intentarlo.';el.style.color=ok?'#86efac':'#fca5a5';}
+const elements=[
+[1,'H','Hidrógeno','No metal','El elemento más ligero. Forma parte del agua y de muchas moléculas.'],
+[2,'He','Helio','Gas noble','Gas muy ligero y poco reactivo; se utiliza en globos y aplicaciones científicas.'],
+[3,'Li','Litio','Metal alcalino','Metal ligero utilizado en baterías recargables.'],
+[6,'C','Carbono','No metal','Base química de la vida conocida; forma diamante, grafito y muchos compuestos.'],
+[7,'N','Nitrógeno','No metal','Constituye cerca del 78 % del aire y es esencial para proteínas y ADN.'],
+[8,'O','Oxígeno','No metal','Esencial para la respiración de muchos seres vivos y forma parte del agua.'],
+[10,'Ne','Neón','Gas noble','Gas que puede producir luz brillante en tubos luminosos.'],
+[11,'Na','Sodio','Metal alcalino','Reacciona con agua; sus iones son importantes para el funcionamiento nervioso.'],
+[12,'Mg','Magnesio','Metal alcalinotérreo','Está presente en la clorofila y en aleaciones ligeras.'],
+[14,'Si','Silicio','Metaloide','Fundamental en microchips, paneles solares y minerales.'],
+[15,'P','Fósforo','No metal','Forma parte del ADN, ATP y huesos.'],
+[16,'S','Azufre','No metal','Elemento amarillo presente en minerales y proteínas.'],
+[17,'Cl','Cloro','Halógeno','Se usa para desinfectar agua; forma sales como NaCl.'],
+[18,'Ar','Argón','Gas noble','Gas poco reactivo utilizado en iluminación y soldadura.'],
+[20,'Ca','Calcio','Metal alcalinotérreo','Importante para huesos, dientes y contracción muscular.'],
+[26,'Fe','Hierro','Metal de transición','Se utiliza en acero y forma parte de la hemoglobina.'],
+[29,'Cu','Cobre','Metal de transición','Excelente conductor eléctrico; se usa en cables.'],
+[47,'Ag','Plata','Metal de transición','Metal muy buen conductor y reflectante.'],
+[79,'Au','Oro','Metal de transición','Metal noble, resistente a la corrosión y muy maleable.'],
+[80,'Hg','Mercurio','Metal','Metal líquido a temperatura ambiente; es tóxico y requiere manejo especializado.'],
+[82,'Pb','Plomo','Metal','Metal pesado tóxico; su uso está restringido en muchas aplicaciones.'],
+[92,'U','Uranio','Actínido','Elemento radiactivo utilizado como combustible en ciertos reactores nucleares.']
+];
+const grid=document.getElementById('periodic');
+elements.forEach(e=>{const d=document.createElement('button');d.className='element';d.innerHTML='<small>'+e[0]+'</small><b>'+e[1]+'</b><small>'+e[2]+'</small>';d.onclick=()=>{document.getElementById('elementInfo').innerHTML='<h3>'+e[1]+' — '+e[2]+'</h3><p><b>Número atómico:</b> '+e[0]+'</p><p><b>Clasificación:</b> '+e[3]+'</p><p>'+e[4]+'</p>';};grid.appendChild(d);});
+const board=document.getElementById('board');const rows=['♜♞♝♛♚♝♞♜','♟♟♟♟♟♟♟♟','','','','','','♙♙♙♙♙♙♙♙','♖♘♗♕♔♗♘♖'];rows.slice(0,8).forEach(row=>{for(let i=0;i<8;i++){const s=document.createElement('div');s.className='sq';s.textContent=row[i]||'';board.appendChild(s);}});
 </script>
 </body>
 </html>
