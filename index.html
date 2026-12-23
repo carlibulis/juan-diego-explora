@@ -299,5 +299,123 @@ function mostrar(modo) {
 }
 </script>
 
+<style>
+#quimica {
+  background:#080d20;
+  color:#eef4ff;
+  padding:20px;
+  font-family:Arial,sans-serif;
+}
+#quimica h2 {color:#72c9ff;text-align:center}
+#botonQuimica {
+  position:fixed;
+  bottom:18px;
+  right:15px;
+  z-index:9999;
+  background:#1765a5;
+  color:white;
+  border:0;
+  border-radius:25px;
+  padding:14px 19px;
+  font-weight:bold;
+  box-shadow:0 3px 12px #0008;
+}
+#tablaElementos {
+  display:grid;
+  grid-template-columns:repeat(9,minmax(0,1fr));
+  gap:4px;
+}
+.elemento {
+  background:#17264a;
+  border:1px solid #426a9c;
+  border-radius:6px;
+  padding:5px 2px;
+  color:white;
+  min-width:0;
+  text-align:center;
+  cursor:pointer;
+}
+.elemento b {display:block;font-size:17px;color:#7bd5ff}
+.elemento small {font-size:9px}
+#fichaElemento {
+  background:#14294b;
+  border:1px solid #579bd0;
+  border-radius:12px;
+  padding:18px;
+  margin-top:20px;
+  line-height:1.6;
+  min-height:90px;
+}
+#quimica button.volver {
+  background:#28558a;
+  color:white;
+  padding:10px 16px;
+  border:0;
+  border-radius:8px;
+  margin:10px 4px 15px 0;
+}
+@media(max-width:500px) {
+  #tablaElementos {grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+</style>
+
+<button id="botonQuimica" onclick="mostrar('quimica')">
+  ⚛ QUÍMICA
+</button>
+
+<section id="quimica" hidden>
+  <h2>⚛ EXPLORADORES DE LOS ÁTOMOS</h2>
+  <p>¡Bienvenido al laboratorio de Juan Diego! Toca cualquier elemento para descubrir sus secretos.</p>
+
+  <button class="volver" onclick="mostrar('universo')">🌌 Universo</button>
+  <button class="volver" onclick="mostrar('ciencia')">🔬 Ciencia</button>
+
+  <div id="tablaElementos">
+    Cargando los 118 elementos...
+  </div>
+
+  <div id="fichaElemento">
+    <h3>🔍 Elige un elemento</h3>
+    Aquí descubrirás sus propiedades, su historia y sus usos.
+  </div>
+</section>
+
+<script>
+function mostrar(modo) {
+  document.getElementById("universo").hidden = modo !== "universo";
+  document.getElementById("ciencia").hidden = modo !== "ciencia";
+  document.getElementById("quimica").hidden = modo !== "quimica";
+}
+
+fetch("https://raw.githubusercontent.com/Bowserinator/Periodic-Table-JSON/master/PeriodicTableJSON.json")
+.then(respuesta => respuesta.json())
+.then(datos => {
+  const tabla = document.getElementById("tablaElementos");
+  tabla.innerHTML = "";
+
+  datos.elements.forEach(e => {
+    const boton = document.createElement("button");
+    boton.className = "elemento";
+    boton.innerHTML = `<small>${e.number}</small><b>${e.symbol}</b><small>${e.name}</small>`;
+    boton.onclick = () => {
+      document.getElementById("fichaElemento").innerHTML = `
+        <h2>${e.name} (${e.symbol})</h2>
+        <p><b>Número atómico:</b> ${e.number}</p>
+        <p><b>Masa atómica:</b> ${e.atomic_mass}</p>
+        <p><b>Familia:</b> ${e.category}</p>
+        <p><b>Estado físico:</b> ${e.phase}</p>
+        <p><b>Configuración electrónica:</b> ${e.electron_configuration}</p>
+        <p><b>Descubrimiento:</b> ${e.discovered_by || "No especificado"}</p>
+        <p><b>¿Sabías que...?</b> ${e.summary || "Un elemento fascinante de la tabla periódica."}</p>
+      `;
+    };
+    tabla.appendChild(boton);
+  });
+})
+.catch(() => {
+  document.getElementById("tablaElementos").innerHTML =
+    "No se pudo cargar la tabla. Revisa tu conexión a internet e inténtalo nuevamente.";
+});
+</script>
 </body>
 </html>
