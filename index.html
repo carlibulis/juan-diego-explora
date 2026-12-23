@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JUAN DIEGO EXPLORA</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #080d20;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #080d20;
+  color: white;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.universo {
+  width: 100%;
+  max-width: 1000px;
+  margin: auto;
+  padding: 24px 18px;
+}
+
+header {
+  text-align: center;
+  padding: 35px 10px;
+}
+
+.subtitulo {
+  color: #72d9ff;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+h1 {
+  color: white;
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+header p {
+  color: #c4d4f4;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin: 20px 0 35px;
+}
+
+button {
+  background: #263b70;
+  color: white;
+  border: 1px solid #6daaff;
+  border-radius: 14px;
+  padding: 14px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #34558e;
+}
+
+h2 {
+  color: #83dfff;
+  margin-bottom: 22px;
+  font-size: 25px;
+}
+
+.destacado,
+.tarjetas article,
+footer {
+  background: #17264a;
+  border: 1px solid #38558b;
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+.destacado h3,
+.tarjetas h3 {
+  color: white;
+  margin-top: 0;
+}
+
+.destacado p,
+.tarjetas p {
+  color: #d5e2ff;
+}
+
+a {
+  display: inline-block;
+  color: #82ddff;
+  background: #233b69;
+  text-decoration: none;
+  padding: 11px 14px;
+  margin: 7px 7px 0 0;
+  border-radius: 10px;
+  border: 1px solid #527bb8;
+  font-size: 14px;
+}
+
+a:hover {
+  background: #34558e;
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.tarjetas article {
+  margin-bottom: 0;
+}
+
+footer {
+  margin-top: 35px;
+  text-align: center;
+}
+
+footer h3 {
+  color: #83dfff;
+}
+
+footer p {
+  color: white;
+  font-size: 17px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 500px) {
+  .universo {
+    padding: 16px 12px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  nav button {
+    width: 100%;
+  }
+
+  .tarjetas {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="universo">
+
+<header>
+  <p class="subtitulo">CIENCIA · CURIOSIDAD · DESCUBRIMIENTO</p>
+  <h1>🚀 JUAN DIEGO EXPLORA</h1>
+  <p>Un viaje por el universo y los grandes misterios de la ciencia.</p>
+</header>
+
+<nav>
+  <button type="button" onclick="mostrar('universo')">
+    🌌 MODO UNIVERSO
+  </button>
+
+  <button type="button" onclick="mostrar('ciencia')">
+    🔬 MODO CIENCIA
+  </button>
+</nav>
+
+<main>
+
+<section id="universo">
+  <h2>🌌 Explora el universo</h2>
+
+  <article class="destacado">
+    <h3>⭐ Próxima Centauri</h3>
+    <p>La estrella más cercana al Sol. ¿Qué sabemos de ella y de su planeta Próxima b?</p>
+
+    <a href="https://science.nasa.gov/exoplanet-catalog/proxima-centauri-b/" target="_blank" rel="noopener">
+      Descubrir Próxima b ↗
+    </a>
+
+    <a href="https://www.eso.org/public/news/eso1629/" target="_blank" rel="noopener">
+      Investigación del ESO ↗
+    </a>
+  </article>
+
+  <div class="tarjetas">
+
+    <article>
+      <h3>🪐 Exoplanetas</h3>
+      <p>Mundos que orbitan otras estrellas.</p>
+      <a href="https://science.nasa.gov/exoplanets/" target="_blank" rel="noopener">Explorar ↗</a>
+    </article>
+
+    <article>
+      <h3>🔭 NASA Eyes</h3>
+      <p>Explora el sistema solar y el espacio.</p>
+      <a href="https://eyes.nasa.gov/" target="_blank" rel="noopener">Viajar por el espacio ↗</a>
+    </article>
+
+    <article>
+      <h3>🚀 Misiones espaciales</h3>
+      <p>Descubre las misiones de exploración.</p>
+      <a href="https://science.nasa.gov/missions/" target="_blank" rel="noopener">Conocer misiones ↗</a>
+    </article>
+
+    <article>
+      <h3>🌠 NASA Space Place</h3>
+      <p>Aprende astronomía y ciencia.</p>
+      <a href="https://spaceplace.nasa.gov/" target="_blank" rel="noopener">Aprender ↗</a>
+    </article>
+
+    <article>
+      <h3>🌍 ESO Chile</h3>
+      <p>Conoce los grandes observatorios.</p>
+      <a href="https://www.eso.org/public/chile/" target="_blank" rel="noopener">Explorar ↗</a>
+    </article>
+
+  </div>
+</section>
+
+<section id="ciencia" hidden>
+  <h2>🔬 Laboratorio de curiosidades</h2>
+
+  <div class="tarjetas">
+
+    <article>
+      <h3>🦁 Animales</h3>
+      <p>Descubre especies de todo el planeta.</p>
+      <a href="https://www.nationalgeographic.com/animals" target="_blank" rel="noopener">Descubrir ↗</a>
+    </article>
+
+    <article>
+      <h3>🦋 Naturaleza</h3>
+      <p>Investiga la biodiversidad.</p>
+      <a href="https://www.inaturalist.org/" target="_blank" rel="noopener">Investigar ↗</a>
+    </article>
+
+    <article>
+      <h3>➗ Matemáticas</h3>
+      <p>Resuelve desafíos y aprende.</p>
+      <a href="https://es.khanacademy.org/math" target="_blank" rel="noopener">Aprender ↗</a>
+    </article>
+
+    <article>
+      <h3>⚗️ Experimentos</h3>
+      <p>Investiga y experimenta.</p>
+      <a href="https://www.sciencebuddies.org/" target="_blank" rel="noopener">Experimentar ↗</a>
+    </article>
+
+    <article>
+      <h3>📚 Conocimiento</h3>
+      <p>Explora temas de ciencia y cultura.</p>
+      <a href="https://kids.britannica.com/" target="_blank" rel="noopener">Investigar ↗</a>
+    </article>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h3>💡 Pregunta de investigación</h3>
+  <p>¿Podría existir vida en algún planeta alrededor de Próxima Centauri?</p>
+</footer>
+
+</div>
+
+<script>
+function mostrar(modo) {
+  const universo = document.getElementById("universo");
+  const ciencia = document.getElementById("ciencia");
+
+  universo.hidden = modo !== "universo";
+  ciencia.hidden = modo !== "ciencia";
+}
+</script>
+
+</body>
+</html>
